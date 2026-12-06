@@ -135,7 +135,14 @@ public class MainFrame extends JFrame {
         String durationText = durationField.getText().trim();
         String type = (String) typeBox.getSelectedItem();
 
-        // TASK 3: validation will go here (check for errors before continuing)
+        // Check the input first. If there is an error, show it and stop.
+String error = MemberValidator.validate(memberId, name, ageText,
+        durationText, memberManager.getMembers());
+if (!error.isEmpty()) {
+    JOptionPane.showMessageDialog(this, error,
+            "Invalid input", JOptionPane.ERROR_MESSAGE);
+    return; // stop here so no member is created
+}
 
         // Convert the text into numbers
         int age = Integer.parseInt(ageText);
